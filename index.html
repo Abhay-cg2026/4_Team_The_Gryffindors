@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Humsafar – Har Safar Aasaan | Public Transport Route &amp; Transfer Advisor</title>
+  <meta name="description" content="Every city has a path. Compare Ahmedabad BRTS, AMTS, and Indian bus routes, estimate transfer gaps, and avoid risky bus changes before you board.">
+  <meta property="og:title" content="Humsafar – Har Safar Aasaan">
+  <meta property="og:description" content="Discover the best public transport route, compare options, and catch risky bus transfers before you board.">
+  <link rel="stylesheet" href="shared/shared.css">
+  <link rel="stylesheet" href="landing.css">
+  <script src="shared/data.js" defer></script>
+  <script src="shared/shared.js" defer></script>
+  <script src="landing.js" defer></script>
+</head>
+<body data-base="." data-page="landing" data-header-mode="guest">
+  <div id="shared-header"></div>
+
+  <main class="main-content">
+    <!-- SECTION A: HERO SECTION -->
+    <section class="hero-banner">
+      <img
+        src="src/assets/images/ahmedabad_kalupur_brts_1796363422055.jpg"
+        alt="Ahmedabad Kalupur railway station and Janmarg BRTS bus corridor at golden hour"
+        class="hero-bg-img"
+      >
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-top-split">
+          <div class="hero-copy">
+            <p class="hero-kicker" data-i18n="heroKicker">Humsafar – Har Safar Aasaan · Ahmedabad &amp; India Bus Advisor</p>
+            <h1 class="hero-title" data-i18n="heroTitle">Every City Has a Path. We'll Help You Find Yours.</h1>
+            <p class="hero-subtitle" data-i18n="heroSub">
+              Compare BRTS and city bus routes, estimate transfer waiting gaps, and spot risky bus changes before you board.
+            </p>
+            <div class="hero-cta-row">
+              <a href="routes/index.html" class="btn btn-primary" data-i18n="heroCta">Plan Your Journey</a>
+              <a href="#how-it-works" class="btn btn-hero-outline">How Humsafar Works</a>
+              <a href="info/index.html" class="btn btn-hero-outline">Guide &amp; FAQ</a>
+            </div>
+          </div>
+
+          <div class="hero-demo-snapshot" aria-label="Ahmedabad Sample Highlight">
+            <div class="snapshot-label">Live Prototype Focus</div>
+            <div class="snapshot-title">Ahmedabad BRTS &amp; AMTS Demo</div>
+            <div class="snapshot-metrics">
+              <div class="snapshot-stat">
+                <strong class="tabular-nums" id="hero-amd-routes">18</strong>
+                <span>Ahmedabad Routes</span>
+              </div>
+              <div class="snapshot-stat">
+                <strong class="tabular-nums" id="hero-amd-stops">9</strong>
+                <span>City Hubs</span>
+              </div>
+              <div class="snapshot-stat">
+                <strong class="tabular-nums">3</strong>
+                <span>Safety Tiers</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Route Search Panel -->
+        <form id="landing-search-form" class="search-panel" novalidate>
+          <div class="search-grid">
+            <div class="field-group">
+              <label class="field-label" for="landing-origin">Starting Location</label>
+              <input
+                type="text"
+                id="landing-origin"
+                class="field-input"
+                placeholder="e.g., Ahmedabad Railway Station (Kalupur)"
+                autocomplete="off"
+              >
+              <div id="landing-origin-suggestions" class="suggestions-list" role="listbox" aria-label="Origin suggestions"></div>
+            </div>
+
+            <button type="button" id="landing-swap-btn" class="swap-btn" title="Swap starting location and destination" aria-label="Swap starting location and destination">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="17 1 21 5 17 9"></polyline>
+                <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                <polyline points="7 23 3 19 7 15"></polyline>
+                <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+              </svg>
+            </button>
+
+            <div class="field-group">
+              <label class="field-label" for="landing-dest">Destination</label>
+              <input
+                type="text"
+                id="landing-dest"
+                class="field-input"
+                placeholder="e.g., Vastrapur Lake"
+                autocomplete="off"
+              >
+              <div id="landing-dest-suggestions" class="suggestions-list" role="listbox" aria-label="Destination suggestions"></div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="landing-mode">Bus Preference</label>
+              <select id="landing-mode" class="field-select">
+                <option value="all">All Bus Options</option>
+                <option value="AC Express">AC Express (BRTS)</option>
+                <option value="Express Bus">Express Bus</option>
+                <option value="Direct Coach">Direct Coach (AMTS)</option>
+              </select>
+            </div>
+
+            <div class="search-submit-wrap">
+              <button type="submit" class="btn btn-primary" data-i18n="findRoutes">Find Routes</button>
+              <button type="button" id="landing-clear-btn" class="btn btn-ghost">Clear</button>
+            </div>
+          </div>
+
+          <div class="preset-row">
+            <span class="preset-label">Quick Ahmedabad trips:</span>
+            <button type="button" class="preset-btn" data-origin="Ahmedabad Railway Station (Kalupur)" data-dest="Vastrapur Lake">Kalupur → Vastrapur</button>
+            <button type="button" class="preset-btn" data-origin="Ahmedabad Railway Station (Kalupur)" data-dest="ISKCON Cross Road">Kalupur → ISKCON</button>
+            <button type="button" class="preset-btn" data-origin="Maninagar BRTS" data-dest="Science City Circle">Maninagar → Science City</button>
+            <button type="button" class="preset-btn" data-origin="Paldi Char Rasta" data-dest="CG Road (Navrangpura)">Paldi → CG Road</button>
+            <button type="button" id="toggle-stops-btn" class="btn btn-ghost btn-sm" aria-expanded="false">Browse Stops</button>
+          </div>
+
+          <div id="stops-drawer" class="stops-drawer" hidden>
+            <div class="stops-drawer-head">
+              <strong>Select a Hub to Assign Starting Location or Destination</strong>
+              <select id="home-city-filter" class="field-select" style="width:auto;min-height:36px;" aria-label="Filter hubs by city">
+                <option value="all">All Cities</option>
+                <option value="Ahmedabad">Ahmedabad (Demo Focus)</option>
+                <option value="Delhi">Delhi</option>
+                <option value="Mumbai">Mumbai</option>
+                <option value="Bengaluru">Bengaluru</option>
+                <option value="Jaipur">Jaipur</option>
+                <option value="Pune">Pune</option>
+              </select>
+            </div>
+            <div id="home-stops-grid" class="stops-chip-grid"></div>
+          </div>
+
+          <div id="landing-validation" class="alert-banner alert-error" hidden></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- SECTION B: HOW HUMSAFAR WORKS (4 Colored Ring Statistics) -->
+    <section id="how-it-works" class="container how-works-section">
+      <div class="how-works-header">
+        <h2 class="how-works-title" data-i18n="howTitle">How Humsafar works</h2>
+        <p class="how-works-subtitle">
+          Built for unfamiliar city visitors: Humsafar evaluates predefined demonstration bus schedules across Ahmedabad and major Indian hubs to score total duration, bus changes, and transfer safety gaps.
+        </p>
+      </div>
+
+      <div class="how-works-grid">
+        <article class="how-stat-item">
+          <div class="how-ring ring-purple">
+            <div class="how-circle circle-purple">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8 6v6"></path>
+                <path d="M15 6v6"></path>
+                <path d="M2 12h19.6"></path>
+                <path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"></path>
+                <circle cx="7" cy="18" r="2"></circle>
+                <path d="M9 18h5"></path>
+                <circle cx="16" cy="18" r="2"></circle>
+              </svg>
+            </div>
+          </div>
+          <div class="how-number num-purple tabular-nums" id="how-count-routes">33</div>
+          <p class="how-label">Available Demo Bus Routes</p>
+          <p class="how-sublabel text-purple">BRTS, AMTS &amp; Express</p>
+        </article>
+
+        <article class="how-stat-item">
+          <div class="how-ring ring-orange">
+            <div class="how-circle circle-orange">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#292536" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s7-7.75 7-13a7 7 0 1 0-14 0c0 5.25 7 13 7 13z"></path>
+                <circle cx="12" cy="9" r="2.5"></circle>
+              </svg>
+            </div>
+          </div>
+          <div class="how-number num-orange tabular-nums" id="how-count-hubs">22</div>
+          <p class="how-label">Supported Demo Bus Stops</p>
+          <p class="how-sublabel text-orange">With Landmark Cues</p>
+        </article>
+
+        <article class="how-stat-item">
+          <div class="how-ring ring-cyan">
+            <div class="how-circle circle-cyan">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="6" cy="18" r="2.5"></circle>
+                <circle cx="18" cy="6" r="2.5"></circle>
+                <path d="M8.5 18H13a4 4 0 0 0 4-4v-1"></path>
+                <path d="M6 15.5V10a4 4 0 0 1 4-4h5.5"></path>
+              </svg>
+            </div>
+          </div>
+          <div class="how-number num-cyan tabular-nums" id="how-count-corridors">9</div>
+          <p class="how-label">Route Combinations</p>
+          <p class="how-sublabel text-cyan">Multi-Option Scoring</p>
+        </article>
+
+        <article class="how-stat-item">
+          <div class="how-ring ring-mint">
+            <div class="how-circle circle-mint">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#255C31" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"></circle>
+                <polyline points="12 7 12 12 15 15"></polyline>
+              </svg>
+            </div>
+          </div>
+          <div class="how-number num-mint tabular-nums" id="how-count-transfers">22</div>
+          <p class="how-label">Transfer Safety Checks</p>
+          <p class="how-sublabel text-mint">Safe, Tight &amp; Risky Flags</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION C: FEATURED TRIPS IMAGE GALLERY (Ahmedabad Bento Mosaic) -->
+    <section class="section-band">
+      <div class="container">
+        <div class="featured-header-row">
+          <div class="featured-title-wrap">
+            <svg class="featured-star-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+            <h2 class="featured-title-text" data-i18n="featuredTitle">Featured Ahmedabad Trips</h2>
+          </div>
+
+          <div class="filter-tabs" role="tablist" aria-label="Filter featured trips">
+            <button type="button" class="filter-tab is-active" data-filter="ahmedabad">Ahmedabad Demo (6)</button>
+            <button type="button" class="filter-tab" data-filter="all">All Trips</button>
+            <button type="button" class="filter-tab" data-filter="intercity">Intercity</button>
+          </div>
+        </div>
+
+        <div id="featured-corridors-grid" class="featured-mosaic"></div>
+      </div>
+    </section>
+
+    <!-- SECTION D: WHY CHOOSE HUMSAFAR (6 Feature Cards) -->
+    <section class="container landing-section">
+      <div class="section-center-head">
+        <p class="page-kicker">Designed for First-Time Visitors</p>
+        <h2 class="landing-h2" data-i18n="whyTitle">Why Choose Humsafar</h2>
+        <p class="landing-lead">Every feature is crafted so a traveller arriving in a new city knows which bus to board, where to change, and whether a transfer window is actually safe.</p>
+      </div>
+
+      <div class="grid-3 why-grid">
+        <article class="card why-card">
+          <div class="why-icon-wrap icon-blue">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="20" x2="18" y2="10"></line>
+              <line x1="12" y1="20" x2="12" y2="4"></line>
+              <line x1="6" y1="20" x2="6" y2="14"></line>
+            </svg>
+          </div>
+          <h3 class="why-card-title">Easy Bus Route Comparison</h3>
+          <p class="why-card-desc">Compare duration, number of bus changes, waiting gap, walking distance, and fare side-by-side without guessing.</p>
+        </article>
+
+        <article class="card why-card">
+          <div class="why-icon-wrap icon-purple">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
+            </svg>
+          </div>
+          <h3 class="why-card-title">Beginner-Friendly Navigation</h3>
+          <p class="why-card-desc">Step-by-step stage timelines break down boarding bays, intermediate halts, and exit stops in plain everyday language.</p>
+        </article>
+
+        <article class="card why-card">
+          <div class="why-icon-wrap icon-cyan">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+          </div>
+          <h3 class="why-card-title">Landmark-Based Instructions</h3>
+          <p class="why-card-desc">Find stops easily using familiar city landmarks like Jhulta Minara, Tagore Hall, Reliance Mall, and Alpha One Gate.</p>
+        </article>
+
+        <article class="card why-card">
+          <div class="why-icon-wrap icon-amber">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+              <line x1="12" y1="9" x2="12" y2="13"></line>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+          </div>
+          <h3 class="why-card-title">Smart Transfer Warnings</h3>
+          <p class="why-card-desc">Spots tight road crossings and 3-minute changeovers early so you do not miss your connecting bus at busy hubs.</p>
+        </article>
+
+        <article class="card why-card">
+          <div class="why-icon-wrap icon-green">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+          </div>
+          <h3 class="why-card-title">Time-Saving Recommendations</h3>
+          <p class="why-card-desc">Balances speed and safety: avoids slow all-stop loops while protecting you from unrealistically tight transfers.</p>
+        </article>
+
+        <article class="card why-card">
+          <div class="why-icon-wrap icon-teal">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="16 3 21 3 21 8"></polyline>
+              <line x1="4" y1="20" x2="21" y2="3"></line>
+              <polyline points="21 16 21 21 16 21"></polyline>
+              <line x1="15" y1="15" x2="21" y2="21"></line>
+            </svg>
+          </div>
+          <h3 class="why-card-title">Alternative Route Suggestions</h3>
+          <p class="why-card-desc">Includes an "I'm Lost" recovery mode and one-click safer route switching whenever traffic slows your first leg.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION E: ROUTE COMPARISON PREVIEW -->
+    <section class="section-band">
+      <div class="container">
+        <div class="preview-split-head">
+          <div>
+            <p class="page-kicker">Sample Corridor: Ahmedabad Railway Station (Kalupur) → Vastrapur Lake</p>
+            <h2 class="landing-h2" data-i18n="compareTitle">Sample Route Comparison Preview</h2>
+            <p class="landing-lead" style="margin-bottom:0;">Why Humsafar recommends a 34-minute safe 1-transfer BRTS route over a 29-minute risky sprint or a 52-minute direct loop.</p>
+          </div>
+          <a href="comparison/index.html" class="btn btn-secondary">Compare Full Matrix</a>
+        </div>
+
+        <div class="grid-3 preview-compare-grid">
+          <article class="card preview-route-card is-recommended">
+            <div class="preview-card-top">
+              <span class="status-label status-recommended">Recommended Best Pick</span>
+              <span class="status-label status-safe">Safe Transfer</span>
+            </div>
+            <h3 class="preview-route-name">BRTS Nehrunagar Safe Link</h3>
+            <p class="meta-line">BRTS-1U → BRTS-8 · Sheltered island transfer</p>
+            <div class="preview-stat-rows">
+              <div class="preview-stat-item">
+                <div class="preview-stat-head"><span>Duration</span><strong class="tabular-nums">34 min</strong></div>
+                <div class="preview-bar-track"><div class="preview-bar-fill fill-best" style="width: 65%;"></div></div>
+              </div>
+              <div class="preview-stat-item">
+                <div class="preview-stat-head"><span>Bus Changes</span><strong class="tabular-nums">1 change</strong></div>
+                <div class="preview-stat-head"><span>Wait Time</span><strong class="tabular-nums">8 min (11m gap)</strong></div>
+                <div class="preview-stat-head"><span>Est. Fare</span><strong class="tabular-nums">₹20</strong></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card preview-route-card">
+            <div class="preview-card-top">
+              <span class="status-label status-risky">Risky Transfer</span>
+              <span class="meta-line">Fastest on paper</span>
+            </div>
+            <h3 class="preview-route-name">Paldi Express Sprint</h3>
+            <p class="meta-line">AMTS-42 → BRTS-3D · 4-lane junction crossing</p>
+            <div class="preview-stat-rows">
+              <div class="preview-stat-item">
+                <div class="preview-stat-head"><span>Duration</span><strong class="tabular-nums">29 min</strong></div>
+                <div class="preview-bar-track"><div class="preview-bar-fill fill-risky" style="width: 56%;"></div></div>
+              </div>
+              <div class="preview-stat-item">
+                <div class="preview-stat-head"><span>Bus Changes</span><strong class="tabular-nums">1 change</strong></div>
+                <div class="preview-stat-head"><span>Wait Time</span><strong class="tabular-nums">3 min (Min 9m)</strong></div>
+                <div class="preview-stat-head"><span>Est. Fare</span><strong class="tabular-nums">₹25</strong></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card preview-route-card">
+            <div class="preview-card-top">
+              <span class="status-label status-safe">Safe · Zero Changes</span>
+              <span class="meta-line">All-stop heritage loop</span>
+            </div>
+            <h3 class="preview-route-name">AMTS Heritage Direct 45</h3>
+            <p class="meta-line">AMTS-45 · Direct end-to-end bus</p>
+            <div class="preview-stat-rows">
+              <div class="preview-stat-item">
+                <div class="preview-stat-head"><span>Duration</span><strong class="tabular-nums">52 min</strong></div>
+                <div class="preview-bar-track"><div class="preview-bar-fill fill-neutral" style="width: 100%;"></div></div>
+              </div>
+              <div class="preview-stat-item">
+                <div class="preview-stat-head"><span>Bus Changes</span><strong class="tabular-nums">0 changes</strong></div>
+                <div class="preview-stat-head"><span>Wait Time</span><strong class="tabular-nums">0 min</strong></div>
+                <div class="preview-stat-head"><span>Est. Fare</span><strong class="tabular-nums">₹15</strong></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION F: TRANSFER SAFETY PREVIEW -->
+    <section class="container landing-section">
+      <div class="preview-split-head">
+        <div>
+          <p class="page-kicker">Prevent Missed Connections</p>
+          <h2 class="landing-h2" data-i18n="safetyTitle">Smart Transfer Safety Preview</h2>
+          <p class="landing-lead" style="margin-bottom:0;">Every bus change compares your available minutes against real platform walking needs—graded clearly in Green, Amber, and Red.</p>
+        </div>
+        <a href="transfer/index.html" class="btn btn-accent">Open Transfer Analyzer</a>
+      </div>
+
+      <div class="grid-2 safety-preview-layout">
+        <div class="safety-tiers-stack">
+          <article class="card safety-tier-card tier-safe">
+            <div class="safety-tier-head">
+              <span class="status-label status-safe">Green · Safe Transfer</span>
+              <strong class="tabular-nums">11 min available / 7 min min</strong>
+            </div>
+            <p>Comfortable buffer inside the same sheltered Nehrunagar BRTS station. Even a 2-minute traffic delay leaves enough margin.</p>
+          </article>
+
+          <article class="card safety-tier-card tier-tight">
+            <div class="safety-tier-head">
+              <span class="status-label status-tight">Amber · Tight Transfer</span>
+              <strong class="tabular-nums">9 min available / 7 min min</strong>
+            </div>
+            <p>Walk directly toward the connecting bay after alighting. Delaying for snacks or luggage may risk missing the next bus.</p>
+          </article>
+
+          <article class="card safety-tier-card tier-risky">
+            <div class="safety-tier-head">
+              <span class="status-label status-risky">Red · Risky Transfer</span>
+              <strong class="tabular-nums">3 min available / 9 min min</strong>
+            </div>
+            <p>Warning: This transfer is too tight. Crossing Paldi Char Rasta signal takes up to 9 minutes—Humsafar steers you away automatically.</p>
+          </article>
+        </div>
+
+        <article class="card sample-timeline-card">
+          <h3 class="section-heading">Sample Ahmedabad Journey Timeline</h3>
+          <p class="meta-line" style="margin-bottom: var(--space-4);">Kalupur Railway Station → Vastrapur Lake (Recommended Route)</p>
+          <ol class="mini-timeline">
+            <li class="mini-tl-item">
+              <span class="mini-tl-dot dot-blue">1</span>
+              <div>
+                <strong>09:00 AM · Board BRTS-1U at Kalupur Bay 2</strong>
+                <p>Landmark: Exit Gate 1 beside Jhulta Minara brick archway.</p>
+              </div>
+            </li>
+            <li class="mini-tl-item">
+              <span class="mini-tl-dot dot-green">2</span>
+              <div>
+                <strong>09:16 AM · Safe Interchange at Nehrunagar BRTS</strong>
+                <p>11 min gap (Green Safe). Walk 25m along the covered shelter to Bay B.</p>
+              </div>
+            </li>
+            <li class="mini-tl-item">
+              <span class="mini-tl-dot dot-blue">3</span>
+              <div>
+                <strong>09:27 AM · Board Connecting BRTS-8</strong>
+                <p>Direct dedicated lane past IIM Cross Road toward Vastrapur.</p>
+              </div>
+            </li>
+            <li class="mini-tl-item">
+              <span class="mini-tl-dot dot-green">4</span>
+              <div>
+                <strong>09:34 AM · Arrive at Vastrapur Lake Gate</strong>
+                <p>Landmark: Directly opposite Alpha One Mall &amp; Lakefront Amphitheatre.</p>
+              </div>
+            </li>
+          </ol>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION G: FINAL CALL TO ACTION -->
+    <section class="container">
+      <div class="final-cta-banner">
+        <div>
+          <p class="cta-kicker">Humsafar – Har Safar Aasaan</p>
+          <h2 class="cta-title" data-i18n="ctaTitle">Ready to Make Every Journey Easier?</h2>
+          <p class="cta-subtitle">Log in or explore routes right away to compare bus durations, catch tight transfers, and follow step-by-step landmarks.</p>
+        </div>
+        <div class="cta-actions">
+          <a href="routes/index.html" class="btn btn-cta-white" data-i18n="ctaButton">Plan Your Journey</a>
+          <a href="history/index.html" class="btn btn-cta-outline">Open Saved Routes</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="shared-footer"></div>
+</body>
+</html>

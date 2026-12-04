@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Available Routes &amp; Best Recommendation — Humsafar</title>
+  <link rel="stylesheet" href="../shared/shared.css">
+  <link rel="stylesheet" href="routes.css">
+  <script src="../shared/data.js" defer></script>
+  <script src="../shared/shared.js" defer></script>
+  <script src="routes.js" defer></script>
+</head>
+<body data-base=".." data-page="routes" class="routes-page-body">
+  <!-- Subtle Transit Background Symbols -->
+  <div class="routes-bg-symbols" aria-hidden="true"></div>
+
+  <div id="shared-header"></div>
+
+  <main class="main-content container routes-main">
+    <header class="page-header">
+      <p class="page-kicker">Route Discovery &amp; Recommendation</p>
+      <h1 class="page-title" id="routes-heading">Available Routes</h1>
+      <p class="page-subtitle">Comparing all discovered public transport routes by total travel time, bus changes, waiting gap, walking distance, fare, and transfer safety.</p>
+    </header>
+
+    <!-- Active Journey Context & Quick Mode Filter -->
+    <section class="context-bar">
+      <div>
+        <div class="meta-line">Selected Corridor</div>
+        <strong id="routes-pair-label">Loading...</strong>
+      </div>
+      <div class="routes-toolbar">
+        <select id="routes-mode-filter" class="field-select" aria-label="Filter by bus category">
+          <option value="all">All Bus Options</option>
+          <option value="AC Express">AC Express</option>
+          <option value="Express Bus">Express Bus</option>
+          <option value="Direct Coach">Direct Coach</option>
+        </select>
+        <button type="button" id="routes-swap-btn" class="btn btn-secondary btn-sm">Swap Direction</button>
+        <a class="btn btn-ghost btn-sm" href="../index.html">Change Stops</a>
+      </div>
+    </section>
+
+    <!-- Corridor Visual Statistics Strip -->
+    <section id="routes-summary-stats" class="grid-4 routes-stats-strip" hidden></section>
+
+    <!-- Best Route Recommendation Spotlight -->
+    <section id="best-route-spotlight" class="spotlight-card" hidden></section>
+
+    <!-- All Discovered Routes List -->
+    <section id="routes-results-section">
+      <div class="routes-list-header">
+        <h2 class="section-heading" id="routes-count-title">Discovered Options</h2>
+        <div class="routes-nav-links">
+          <a class="btn btn-secondary btn-sm" href="../comparison/index.html">Side-by-Side Comparison</a>
+          <a class="btn btn-accent btn-sm" href="../transfer/index.html">Inspect Transfer Risks</a>
+        </div>
+      </div>
+      <div id="routes-cards-container" class="routes-stack"></div>
+    </section>
+
+    <!-- Empty / No Results State -->
+    <section id="routes-empty-state" class="empty-state" hidden>
+      <h3>No direct sample routes found for this stop pair</h3>
+      <p id="routes-empty-desc">Try clearing the bus category filter or choose one of the preloaded Indian corridors below to inspect multi-route scoring and transfer warnings.</p>
+      <div id="routes-fallback-suggestions" class="fallback-btns"></div>
+    </section>
+  </main>
+
+  <div id="shared-footer"></div>
+</body>
+</html>

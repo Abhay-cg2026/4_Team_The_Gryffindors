@@ -1,0 +1,205 @@
+/* ==========================================================================
+   Humsafar — Login Page Styles (auth.css)
+   Uses centralized CSS variables for Light & Dark modes with crisp input ink.
+   ========================================================================== */
+
+.auth-top-strip {
+  max-width: 1040px;
+  margin-left: auto;
+  margin-right: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-top: var(--space-5);
+  padding-bottom: var(--space-2);
+}
+
+.auth-top-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.auth-shell {
+  max-width: 1040px;
+  margin-left: auto;
+  margin-right: auto;
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: var(--space-8);
+  align-items: start;
+  padding-top: var(--space-8);
+  padding-bottom: var(--space-8);
+}
+
+.auth-intro-panel {
+  padding-top: var(--space-3);
+}
+
+.auth-hero-title {
+  margin: 0 0 var(--space-3);
+  font-size: clamp(1.75rem, 3vw, 2.375rem);
+  line-height: 1.16;
+  font-weight: 700;
+  color: var(--main-text);
+}
+
+.auth-hero-copy {
+  margin: 0 0 var(--space-6);
+  color: var(--text-secondary);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.auth-highlights {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.auth-highlight-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  font-size: 0.9375rem;
+  color: var(--text-primary);
+}
+
+.auth-box {
+  padding: var(--space-6);
+  background-color: var(--bg-surface);
+}
+
+body.night-mode .auth-box {
+  background-color: var(--bg-surface);
+}
+
+/* Clearly Separated Login vs Sign Up Mode Tabs */
+.auth-mode-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.375rem;
+  padding: 0.375rem;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  margin-bottom: var(--space-5);
+}
+
+.auth-mode-tab {
+  min-height: 44px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: background-color var(--duration-fast) var(--ease-out),
+              color var(--duration-fast) var(--ease-out),
+              box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.auth-mode-tab.is-active {
+  background-color: var(--soft-orange);
+  color: #292536;
+  border: 1px solid #EBB88D;
+}
+
+body.night-mode .auth-mode-tab.is-active {
+  background-color: rgba(244, 162, 97, 0.24);
+  color: #FCE8D5;
+  border: 1px solid rgba(244, 162, 97, 0.48);
+}
+
+.auth-panel-title {
+  margin: 0 0 0.25rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--main-text);
+}
+
+.auth-panel-sub {
+  margin: 0 0 var(--space-5);
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* Explicit Auth Input Visibility Rules (Light & Dark Mode) */
+.auth-box input.auth-input,
+.auth-box select.auth-input {
+  background-color: var(--input-bg);
+  color: var(--input-text);
+  -webkit-text-fill-color: var(--input-text);
+  caret-color: var(--input-text);
+  border: 1.5px solid var(--input-border);
+}
+
+.auth-box input.auth-input::placeholder {
+  color: var(--input-placeholder);
+  opacity: 1;
+  -webkit-text-fill-color: var(--input-placeholder);
+}
+
+.auth-box input.auth-input:focus,
+.auth-box select.auth-input:focus {
+  background-color: var(--input-bg);
+  color: var(--input-text);
+  -webkit-text-fill-color: var(--input-text);
+  border-color: var(--primary-orange);
+}
+
+.link-btn {
+  border: none;
+  background: transparent;
+  padding: 0;
+  color: var(--deep-orange);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.link-btn:hover {
+  text-decoration: underline;
+  color: var(--main-text);
+}
+
+.auth-submit-btn {
+  width: 100%;
+}
+
+.auth-switch-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border-hairline);
+  font-size: 0.9375rem;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 900px) {
+  .auth-shell {
+    grid-template-columns: 1fr;
+    padding-top: var(--space-4);
+  }
+}
