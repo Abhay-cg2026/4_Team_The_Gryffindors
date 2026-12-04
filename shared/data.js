@@ -1,0 +1,1071 @@
+/* ==========================================================================
+   Humsafar — Predefined Sample Transport Dataset (Beginner-Friendly JS)
+   Includes Ahmedabad BRTS/AMTS demo corridors + Indian intercity routes.
+   Disclaimer: All routes, stops, and timetables are sample educational data
+   for demonstration. They do not represent live or real-time schedules.
+   ========================================================================== */
+
+/* 1. Supported Stops & Transit Terminals (Ahmedabad Demo + National Hubs) */
+const HUMSAFAR_STOPS = [
+  /* Ahmedabad Demonstration Stops */
+  { id: "AMD_KALUPUR", name: "Ahmedabad Railway Station (Kalupur)", city: "Ahmedabad", type: "Railway & BRTS Terminal", landmark: "Outside Kalupur Station Gate 1 beside Jhulta Minara Archway" },
+  { id: "AMD_VASTRAPUR", name: "Vastrapur Lake", city: "Ahmedabad", type: "West City Hub", landmark: "Opposite Vastrapur Amphitheatre & Alpha One Mall" },
+  { id: "AMD_ISKCON", name: "ISKCON Cross Road", city: "Ahmedabad", type: "SG Highway Interchange", landmark: "Under SG Highway Flyover beside ISKCON Temple Gate" },
+  { id: "AMD_MANINAGAR", name: "Maninagar BRTS", city: "Ahmedabad", type: "East Corridor Hub", landmark: "Near Maninagar Railway Crossing & Kankaria Gate" },
+  { id: "AMD_SCICITY", name: "Science City Circle", city: "Ahmedabad", type: "Knowledge Hub", landmark: "Science City Road Main Dome Plaza Entrance" },
+  { id: "AMD_PALDI", name: "Paldi Char Rasta", city: "Ahmedabad", type: "Riverfront Interchange", landmark: "Beside Tagore Hall & Sanskar Kendra Museum" },
+  { id: "AMD_CGROAD", name: "CG Road (Navrangpura)", city: "Ahmedabad", type: "Commercial Hub", landmark: "Municipal Market & Law Garden North Corner" },
+  { id: "AMD_RANIP", name: "Ranip Bus Terminal", city: "Ahmedabad", type: "North BRTS Hub", landmark: "Ranip Metro & GSRTC Integrated Concourse" },
+  { id: "AMD_NEHRUNAGAR", name: "Nehrunagar Circle", city: "Ahmedabad", type: "Major BRTS Interchange", landmark: "Nehrunagar 6-Road Junction Central Skywalk" },
+
+  /* Pan-India Corridor Stops */
+  { id: "DEL_ISBT", name: "Delhi (Kashmere Gate ISBT)", city: "Delhi", type: "Intercity Terminal", landmark: "Gate 2 Metro Interchange Concourse" },
+  { id: "DEL_CP", name: "Delhi (Connaught Place)", city: "Delhi", type: "City Center Hub", landmark: "Shivaji Stadium Bus Terminal & Palika Kendra" },
+  { id: "DEL_AIR", name: "Delhi Airport (IGI Terminal 3)", city: "Delhi", type: "Airport Hub", landmark: "T3 Arrivals Pillar 4 Express Shuttle Bay" },
+  { id: "MUM_DADAR", name: "Mumbai (Dadar TT)", city: "Mumbai", type: "Intercity Terminal", landmark: "Khodadad Circle Dadar TT Flyover" },
+  { id: "MUM_CSMT", name: "Mumbai (CSMT Terminal)", city: "Mumbai", type: "Heritage Hub", landmark: "Opposite Brihanmumbai Municipal Headquarters" },
+  { id: "MUM_BANDRA", name: "Mumbai (Bandra Station West)", city: "Mumbai", type: "Suburban Hub", landmark: "Bandra West Railway Forecourt" },
+  { id: "MUM_COLABA", name: "Mumbai (Colaba Causeway)", city: "Mumbai", type: "City Center Hub", landmark: "Regal Cinema Traffic Circle" },
+  { id: "BLR_MAJ", name: "Bengaluru (Kempegowda Majestic)", city: "Bengaluru", type: "Central Terminal", landmark: "KSRTC & BMTC Terminal 1 Footbridge" },
+  { id: "BLR_SILK", name: "Bengaluru (Silk Board Junction)", city: "Bengaluru", type: "Transit Interchange", landmark: "Hosur Road Outer Ring Skywalk" },
+  { id: "BLR_ECITY", name: "Bengaluru (Electronic City)", city: "Bengaluru", type: "Tech Corridor", landmark: "Electronic City Phase 1 Toll Plaza Gate" },
+  { id: "JAI_SINDHI", name: "Jaipur (Sindhi Camp)", city: "Jaipur", type: "Intercity Terminal", landmark: "Sindhi Camp Metro Station Exit B" },
+  { id: "PUN_SWAR", name: "Pune (Swargate Bus Stand)", city: "Pune", type: "Intercity Terminal", landmark: "Jedhe Chowk Shivneri Bay" },
+  { id: "MYS_SUB", name: "Mysuru (Suburban Bus Stand)", city: "Mysuru", type: "Intercity Terminal", landmark: "Irwin Road Clock Tower Entrance" }
+];
+
+/* 2. Featured Trips Gallery (Ahmedabad Hero Mosaic + Intercity Corridors) */
+const FEATURED_CORRIDORS = [
+  /* Primary 6 Ahmedabad Featured Journeys */
+  {
+    id: "corridor_amd_vastrapur",
+    title: "Ahmedabad Railway Station → Vastrapur",
+    origin: "Ahmedabad Railway Station (Kalupur)",
+    destination: "Vastrapur Lake",
+    distanceKm: "10.5 km",
+    typicalDuration: "34 min",
+    highlight: "Ahmedabad BRTS Recommended",
+    category: "ahmedabad",
+    imageFile: "ahmedabad_kalupur_brts_1796363422055.jpg",
+    summary: "Compare safe Nehrunagar BRTS transfers against risky Paldi sprint connections and slower direct AMTS buses."
+  },
+  {
+    id: "corridor_amd_iskcon",
+    title: "Kalupur → ISKCON",
+    origin: "Ahmedabad Railway Station (Kalupur)",
+    destination: "ISKCON Cross Road",
+    distanceKm: "12.4 km",
+    typicalDuration: "38 min",
+    highlight: "Ahmedabad SG Highway BRTS",
+    category: "ahmedabad",
+    imageFile: "ahmedabad_iskcon_corridor_1796363423526.jpg",
+    summary: "Direct and 1-transfer Janmarg BRTS links from Kalupur Railway Station to SG Highway ISKCON Cross Road."
+  },
+  {
+    id: "corridor_amd_scicity",
+    title: "Maninagar → Science City",
+    origin: "Maninagar BRTS",
+    destination: "Science City Circle",
+    distanceKm: "15.2 km",
+    typicalDuration: "46 min",
+    highlight: "Ahmedabad Cross-City Express",
+    category: "ahmedabad",
+    imageFile: "ahmedabad_science_city_1796363421961.jpg",
+    summary: "Compare Shivranjani hub transfers with express outer ring services for visitors heading to Science City."
+  },
+  {
+    id: "corridor_amd_cgroad",
+    title: "Paldi → CG Road",
+    origin: "Paldi Char Rasta",
+    destination: "CG Road (Navrangpura)",
+    distanceKm: "4.2 km",
+    typicalDuration: "18 min",
+    highlight: "Ahmedabad Central City Loop",
+    category: "ahmedabad",
+    imageFile: "ahmedabad_vastrapur_lake_1796363421921.jpg",
+    summary: "Short central Ahmedabad hop comparing direct AMTS circular buses and Law Garden connector routes."
+  },
+  {
+    id: "corridor_amd_ranip",
+    title: "Ranip → Navrangpura",
+    origin: "Ranip Bus Terminal",
+    destination: "CG Road (Navrangpura)",
+    distanceKm: "7.8 km",
+    typicalDuration: "24 min",
+    highlight: "Ahmedabad North-Central BRTS",
+    category: "ahmedabad",
+    imageFile: "hero_india_transit_1796359233844.jpg",
+    summary: "Travel from Ranip Terminal past Vadaj and Usmanpura with safe interchange buffers."
+  },
+  {
+    id: "corridor_amd_maninagar",
+    title: "Ahmedabad Railway Station → Maninagar",
+    origin: "Ahmedabad Railway Station (Kalupur)",
+    destination: "Maninagar BRTS",
+    distanceKm: "5.4 km",
+    typicalDuration: "22 min",
+    highlight: "Ahmedabad East Ring BRTS",
+    category: "ahmedabad",
+    imageFile: "delhi_corridor_1796359234688.jpg",
+    summary: "Fast station-to-Maninagar routes via Sarangpur Darwaja and Kankaria Lakefront."
+  },
+
+  /* Additional Intercity & National Corridors */
+  {
+    id: "corridor_del_mum",
+    title: "Delhi → Mumbai",
+    origin: "Delhi (Kashmere Gate ISBT)",
+    destination: "Mumbai (Dadar TT)",
+    distanceKm: "1,415 km",
+    typicalDuration: "20h 45m",
+    highlight: "Western Express Intercity Link",
+    category: "intercity",
+    imageFile: "mumbai_corridor_1796359234102.jpg",
+    summary: "Compare overnight express coaches and multi-bus connectors via Jaipur and Udaipur with transfer checks."
+  },
+  {
+    id: "corridor_mum_blr",
+    title: "Mumbai → Bengaluru",
+    origin: "Mumbai (CSMT Terminal)",
+    destination: "Bengaluru (Kempegowda Majestic)",
+    distanceKm: "984 km",
+    typicalDuration: "16h 15m",
+    highlight: "Deccan Highway Intercity Corridor",
+    category: "intercity",
+    imageFile: "bengaluru_corridor_1796359235210.jpg",
+    summary: "Compare direct sleeper coaches with Pune Swargate hub transfers and safe layover windows."
+  },
+  {
+    id: "corridor_del_jai",
+    title: "Delhi → Jaipur",
+    origin: "Delhi (Kashmere Gate ISBT)",
+    destination: "Jaipur (Sindhi Camp)",
+    distanceKm: "281 km",
+    typicalDuration: "5h 10m",
+    highlight: "Golden Triangle Intercity Express",
+    category: "intercity",
+    imageFile: "delhi_corridor_1796359234688.jpg",
+    summary: "Compare direct Volvo AC services with Gurugram IFFCO Chowk express transfers."
+  }
+];
+
+/* 3. Predefined Multi-Route Timetable Dataset
+   Consistent fares (fareInr), landmarks (landmarkTip), waiting/walking times,
+   and transfer safety windows across Ahmedabad and national corridors. */
+const SAMPLE_ROUTES = [
+  /* --- AHMEDABAD PAIR 1: Ahmedabad Railway Station (Kalupur) -> Vastrapur Lake --- */
+  {
+    id: "R_AMD_VAS_1",
+    origin: "Ahmedabad Railway Station (Kalupur)",
+    destination: "Vastrapur Lake",
+    routeName: "BRTS Nehrunagar Safe Link",
+    routeCode: "JANMARG-KV1",
+    modeCategory: "AC Express",
+    buses: ["BRTS-1U", "BRTS-8"],
+    startStop: "Kalupur Railway BRTS Bay 2 (Near Jhulta Minara)",
+    endStop: "Vastrapur Lake Gate (Opposite Alpha One Mall)",
+    intermediateStops: ["Sarangpur", "Astodia Gate", "Nehrunagar Circle (Transfer)", "IIM Cross Road"],
+    departureTime: "09:00 AM",
+    arrivalTime: "09:34 AM",
+    totalTimeMins: 34,
+    waitingTimeMins: 8,
+    walkingTimeMins: 3,
+    fareInr: 20,
+    landmarkTip: "Board outside Kalupur Station Gate 1 beside the brick clock tower. Transfer inside the same covered Nehrunagar BRTS island shelter next to Reliance Mall.",
+    transfers: [
+      {
+        stopName: "Nehrunagar BRTS Interchange",
+        fromBus: "BRTS-1U",
+        toBus: "BRTS-8",
+        arrivalTime: "09:16 AM",
+        departureTime: "09:27 AM",
+        availableMins: 11,
+        requiredMins: 7,
+        platformNote: "Walk 25m along the covered central BRTS shelter toward IIM / Vastrapur bay; no road crossing required."
+      }
+    ]
+  },
+  {
+    id: "R_AMD_VAS_2",
+    origin: "Ahmedabad Railway Station (Kalupur)",
+    destination: "Vastrapur Lake",
+    routeName: "Paldi Express Sprint",
+    routeCode: "AMTS-KV2",
+    modeCategory: "Express Bus",
+    buses: ["AMTS-42", "BRTS-3D"],
+    startStop: "Kalupur Terminus Stand 4 (Outside Gate 2)",
+    endStop: "Vastrapur Lake South Gate",
+    intermediateStops: ["Lal Darwaja", "Paldi Char Rasta (Transfer)"],
+    departureTime: "09:05 AM",
+    arrivalTime: "09:34 AM",
+    totalTimeMins: 29,
+    waitingTimeMins: 3,
+    walkingTimeMins: 6,
+    fareInr: 25,
+    landmarkTip: "Drop off beside Tagore Hall at Paldi and cross the 4-lane junction signal toward Paldi BRTS station.",
+    transfers: [
+      {
+        stopName: "Paldi Char Rasta",
+        fromBus: "AMTS-42",
+        toBus: "BRTS-3D",
+        arrivalTime: "09:19 AM",
+        departureTime: "09:22 AM",
+        availableMins: 3,
+        requiredMins: 9,
+        platformNote: "Must exit AMTS stop near Tagore Hall, wait at pedestrian signal, and climb Paldi BRTS ramp."
+      }
+    ]
+  },
+  {
+    id: "R_AMD_VAS_3",
+    origin: "Ahmedabad Railway Station (Kalupur)",
+    destination: "Vastrapur Lake",
+    routeName: "AMTS Heritage Direct 45",
+    routeCode: "AMTS-KV3",
+    modeCategory: "Direct Coach",
+    buses: ["AMTS-45"],
+    startStop: "Kalupur Railway Forecourt (Bay 5)",
+    endStop: "Vastrapur Lakefront (Amphitheatre Gate)",
+    intermediateStops: ["Relief Road", "Lal Darwaja", "Law Garden", "Gujarat University", "LD Engineering"],
+    departureTime: "09:00 AM",
+    arrivalTime: "09:52 AM",
+    totalTimeMins: 52,
+    waitingTimeMins: 0,
+    walkingTimeMins: 4,
+    fareInr: 15,
+    landmarkTip: "Direct heritage loop past Law Garden and Gujarat University; zero bus changes needed, ideal with heavy luggage.",
+    transfers: []
+  },
+
+  /* --- AHMEDABAD PAIR 2: Ahmedabad Railway Station (Kalupur) -> ISKCON Cross Road --- */
+  {
+    id: "R_AMD_ISK_1",
+    origin: "Ahmedabad Railway Station (Kalupur)",
+    destination: "ISKCON Cross Road",
+    routeName: "Janmarg Shivranjani Safe Express",
+    routeCode: "JANMARG-KI1",
+    modeCategory: "AC Express",
+    buses: ["BRTS-4U", "BRTS-9S"],
+    startStop: "Kalupur BRTS Bay 1 (Near Heritage Station Clock)",
+    endStop: "ISKCON Cross Road BRTS (Under SG Flyover)",
+    intermediateStops: ["Astodia", "Nehrunagar", "Shivranjani (Transfer)", "Ramdevnagar"],
+    departureTime: "10:00 AM",
+    arrivalTime: "10:38 AM",
+    totalTimeMins: 38,
+    waitingTimeMins: 10,
+    walkingTimeMins: 2,
+    fareInr: 25,
+    landmarkTip: "Switch inside Shivranjani Cross Road covered BRTS hub beside Reliance Digital; alight directly facing ISKCON Temple spires.",
+    transfers: [
+      {
+        stopName: "Shivranjani BRTS Hub",
+        fromBus: "BRTS-4U",
+        toBus: "BRTS-9S",
+        arrivalTime: "10:21 AM",
+        departureTime: "10:31 AM",
+        availableMins: 10,
+        requiredMins: 6,
+        platformNote: "Step onto the opposite platform face inside the same gated Shivranjani BRTS island."
+      }
+    ]
+  },
+  {
+    id: "R_AMD_ISK_2",
+    origin: "Ahmedabad Railway Station (Kalupur)",
+    destination: "ISKCON Cross Road",
+    routeName: "SG Highway Direct Shuttle",
+    routeCode: "AMTS-KI2",
+    modeCategory: "Direct Coach",
+    buses: ["AMTS-501"],
+    startStop: "Kalupur Terminus Stand 2",
+    endStop: "ISKCON Temple Gate (SG Highway)",
+    intermediateStops: ["Khamasa", "Ellisbridge", "Panjrapole", "Jodhpur Char Rasta", "Star Bazaar"],
+    departureTime: "10:00 AM",
+    arrivalTime: "10:56 AM",
+    totalTimeMins: 56,
+    waitingTimeMins: 0,
+    walkingTimeMins: 4,
+    fareInr: 20,
+    landmarkTip: "Single direct bus along Ashram Road and Satellite Road; watch for Star Bazaar on your left before ISKCON.",
+    transfers: []
+  },
+  {
+    id: "R_AMD_ISK_3",
+    origin: "Ahmedabad Railway Station (Kalupur)",
+    destination: "ISKCON Cross Road",
+    routeName: "Ellisbridge Tight Link",
+    routeCode: "AMTS-KI3",
+    modeCategory: "Express Bus",
+    buses: ["AMTS-31", "BRTS-9S"],
+    startStop: "Kalupur Terminus Stand 6",
+    endStop: "ISKCON Cross Road BRTS",
+    intermediateStops: ["Gandhi Road", "Town Hall Ellisbridge (Transfer)", "Nehrunagar"],
+    departureTime: "10:10 AM",
+    arrivalTime: "10:43 AM",
+    totalTimeMins: 33,
+    waitingTimeMins: 4,
+    walkingTimeMins: 6,
+    fareInr: 25,
+    landmarkTip: "Walk across Ellisbridge footbridge past Town Hall to board BRTS-9S.",
+    transfers: [
+      {
+        stopName: "Ellisbridge Town Hall",
+        fromBus: "AMTS-31",
+        toBus: "BRTS-9S",
+        arrivalTime: "10:22 AM",
+        departureTime: "10:26 AM",
+        availableMins: 4,
+        requiredMins: 10,
+        platformNote: "Must cross busy Ashram Road junction signal before entering BRTS gate."
+      }
+    ]
+  },
+
+  /* --- AHMEDABAD PAIR 3: Maninagar BRTS -> Science City Circle --- */
+  {
+    id: "R_AMD_SCI_1",
+    origin: "Maninagar BRTS",
+    destination: "Science City Circle",
+    routeName: "Anjali–Sola BRTS Connector",
+    routeCode: "JANMARG-MS1",
+    modeCategory: "AC Express",
+    buses: ["BRTS-2D", "BRTS-11"],
+    startStop: "Maninagar BRTS Terminus (Near Kankaria Gate)",
+    endStop: "Science City Circle (Near Geodesic Domes)",
+    intermediateStops: ["Rambaug", "Anjali Flyover (Transfer)", "Helmet Circle", "Sola Cross Road"],
+    departureTime: "11:00 AM",
+    arrivalTime: "11:46 AM",
+    totalTimeMins: 46,
+    waitingTimeMins: 11,
+    walkingTimeMins: 3,
+    fareInr: 30,
+    landmarkTip: "Board at Maninagar Railway Overbridge bay. Change safely inside Anjali Cross Road BRTS sheltered bay.",
+    transfers: [
+      {
+        stopName: "Anjali BRTS Interchange",
+        fromBus: "BRTS-2D",
+        toBus: "BRTS-11",
+        arrivalTime: "11:18 AM",
+        departureTime: "11:29 AM",
+        availableMins: 11,
+        requiredMins: 7,
+        platformNote: "Walk 35m along covered median platform; look for Science City signage."
+      }
+    ]
+  },
+  {
+    id: "R_AMD_SCI_2",
+    origin: "Maninagar BRTS",
+    destination: "Science City Circle",
+    routeName: "Ring Road Direct AMTS",
+    routeCode: "AMTS-MS2",
+    modeCategory: "Direct Coach",
+    buses: ["AMTS-151"],
+    startStop: "Maninagar Station Circle",
+    endStop: "Science City Main Gate",
+    intermediateStops: ["Kankaria", "Paldi", "Usmanpura", "Vadaj", "Sola Bhagwat"],
+    departureTime: "11:00 AM",
+    arrivalTime: "12:04 PM",
+    totalTimeMins: 64,
+    waitingTimeMins: 0,
+    walkingTimeMins: 3,
+    fareInr: 20,
+    landmarkTip: "Direct bus via Usmanpura Garden and Sola Bhagwat Vidyapith; no bus transfer needed.",
+    transfers: []
+  },
+  {
+    id: "R_AMD_SCI_3",
+    origin: "Maninagar BRTS",
+    destination: "Science City Circle",
+    routeName: "Helmet Circle Fast Sprint",
+    routeCode: "JANMARG-MS3",
+    modeCategory: "Express Bus",
+    buses: ["BRTS-6", "AMTS-74"],
+    startStop: "Maninagar BRTS Bay 3",
+    endStop: "Science City Circle",
+    intermediateStops: ["Geeta Mandir", "Helmet Circle (Transfer)"],
+    departureTime: "11:05 AM",
+    arrivalTime: "11:45 AM",
+    totalTimeMins: 40,
+    waitingTimeMins: 4,
+    walkingTimeMins: 5,
+    fareInr: 25,
+    landmarkTip: "Exit BRTS at Helmet Circle and walk south to the AMTS roadside stop under the flyover.",
+    transfers: [
+      {
+        stopName: "Helmet Circle Interchange",
+        fromBus: "BRTS-6",
+        toBus: "AMTS-74",
+        arrivalTime: "11:27 AM",
+        departureTime: "11:31 AM",
+        availableMins: 4,
+        requiredMins: 9,
+        platformNote: "Exit gated BRTS station and cross 132 Feet Ring Road service lane."
+      }
+    ]
+  },
+
+  /* --- AHMEDABAD PAIR 4: Paldi Char Rasta -> CG Road (Navrangpura) --- */
+  {
+    id: "R_AMD_CG_1",
+    origin: "Paldi Char Rasta",
+    destination: "CG Road (Navrangpura)",
+    routeName: "Law Garden Direct Express",
+    routeCode: "AMTS-PC1",
+    modeCategory: "Direct Coach",
+    buses: ["AMTS-142"],
+    startStop: "Paldi Char Rasta (Tagore Hall Corner)",
+    endStop: "CG Road (Municipal Market)",
+    intermediateStops: ["V.S. Hospital", "Town Hall", "Mithakhali Six Roads"],
+    departureTime: "02:00 PM",
+    arrivalTime: "02:18 PM",
+    totalTimeMins: 18,
+    waitingTimeMins: 0,
+    walkingTimeMins: 2,
+    fareInr: 10,
+    landmarkTip: "Fast 18-minute direct bus past V.S. Hospital and Mithakhali Six Roads; alight outside Municipal Market.",
+    transfers: []
+  },
+  {
+    id: "R_AMD_CG_2",
+    origin: "Paldi Char Rasta",
+    destination: "CG Road (Navrangpura)",
+    routeName: "Nehrunagar AC Feeder",
+    routeCode: "JANMARG-PC2",
+    modeCategory: "AC Express",
+    buses: ["BRTS-8", "AMTS-52"],
+    startStop: "Paldi BRTS Station",
+    endStop: "CG Road (Navrangpura Bus Stop)",
+    intermediateStops: ["Law Garden", "Stadium Five Roads (Transfer)"],
+    departureTime: "02:05 PM",
+    arrivalTime: "02:32 PM",
+    totalTimeMins: 27,
+    waitingTimeMins: 9,
+    walkingTimeMins: 3,
+    fareInr: 15,
+    landmarkTip: "Change calmly near Sardar Patel Stadium entrance toward CG Road.",
+    transfers: [
+      {
+        stopName: "Stadium Five Roads",
+        fromBus: "BRTS-8",
+        toBus: "AMTS-52",
+        arrivalTime: "02:15 PM",
+        departureTime: "02:24 PM",
+        availableMins: 9,
+        requiredMins: 6,
+        platformNote: "Walk 60m on shaded sidewalk beside Sardar Patel Stadium gate."
+      }
+    ]
+  },
+  {
+    id: "R_AMD_CG_3",
+    origin: "Paldi Char Rasta",
+    destination: "CG Road (Navrangpura)",
+    routeName: "Income Tax Sprint Hop",
+    routeCode: "AMTS-PC3",
+    modeCategory: "Express Bus",
+    buses: ["AMTS-22", "AMTS-66"],
+    startStop: "Paldi Char Rasta (East Bay)",
+    endStop: "CG Road (Navrangpura)",
+    intermediateStops: ["Income Tax Circle (Transfer)"],
+    departureTime: "02:10 PM",
+    arrivalTime: "02:31 PM",
+    totalTimeMins: 21,
+    waitingTimeMins: 3,
+    walkingTimeMins: 5,
+    fareInr: 15,
+    landmarkTip: "Must cross Income Tax rotary underpass in under 3 minutes.",
+    transfers: [
+      {
+        stopName: "Income Tax Circle",
+        fromBus: "AMTS-22",
+        toBus: "AMTS-66",
+        arrivalTime: "02:20 PM",
+        departureTime: "02:23 PM",
+        availableMins: 3,
+        requiredMins: 8,
+        platformNote: "Cross Ashram Road rotary underpass to Navrangpura turnoff."
+      }
+    ]
+  },
+
+  /* --- AHMEDABAD PAIR 5: Ranip Bus Terminal -> CG Road (Navrangpura) --- */
+  {
+    id: "R_AMD_RC_1",
+    origin: "Ranip Bus Terminal",
+    destination: "CG Road (Navrangpura)",
+    routeName: "Vadaj–Usmanpura AC Link",
+    routeCode: "JANMARG-RN1",
+    modeCategory: "AC Express",
+    buses: ["BRTS-12", "AMTS-58"],
+    startStop: "Ranip Integrated BRTS Bay 1",
+    endStop: "CG Road (Navrangpura Circle)",
+    intermediateStops: ["RTO Circle", "Vadaj BRTS", "Usmanpura (Transfer)"],
+    departureTime: "03:00 PM",
+    arrivalTime: "03:24 PM",
+    totalTimeMins: 24,
+    waitingTimeMins: 8,
+    walkingTimeMins: 3,
+    fareInr: 15,
+    landmarkTip: "Look for Sabarmati Riverfront signs at Usmanpura Garden before turning onto CG Road.",
+    transfers: [
+      {
+        stopName: "Usmanpura Cross Road",
+        fromBus: "BRTS-12",
+        toBus: "AMTS-58",
+        arrivalTime: "03:11 PM",
+        departureTime: "03:20 PM",
+        availableMins: 9,
+        requiredMins: 6,
+        platformNote: "Direct pedestrian ramp from Usmanpura BRTS to CG Road feeder stop."
+      }
+    ]
+  },
+  {
+    id: "R_AMD_RC_2",
+    origin: "Ranip Bus Terminal",
+    destination: "CG Road (Navrangpura)",
+    routeName: "Ashram Road Direct 13",
+    routeCode: "AMTS-RN2",
+    modeCategory: "Direct Coach",
+    buses: ["AMTS-13"],
+    startStop: "Ranip GSRTC Bay 4",
+    endStop: "CG Road (Municipal Market)",
+    intermediateStops: ["Subhash Bridge", "Gandhi Ashram", "Vadaj", "Income Tax", "Navrangpura"],
+    departureTime: "03:00 PM",
+    arrivalTime: "03:36 PM",
+    totalTimeMins: 36,
+    waitingTimeMins: 0,
+    walkingTimeMins: 3,
+    fareInr: 15,
+    landmarkTip: "Passes Gandhi Ashram Sabarmati landmark on the left; direct ride with zero transfers.",
+    transfers: []
+  },
+  {
+    id: "R_AMD_RC_3",
+    origin: "Ranip Bus Terminal",
+    destination: "CG Road (Navrangpura)",
+    routeName: "Vadaj Rapid Hop",
+    routeCode: "AMTS-RN3",
+    modeCategory: "Express Bus",
+    buses: ["BRTS-15", "AMTS-30"],
+    startStop: "Ranip BRTS Bay 3",
+    endStop: "CG Road (Navrangpura)",
+    intermediateStops: ["Juna Vadaj (Transfer)"],
+    departureTime: "03:05 PM",
+    arrivalTime: "03:27 PM",
+    totalTimeMins: 22,
+    waitingTimeMins: 3,
+    walkingTimeMins: 5,
+    fareInr: 20,
+    landmarkTip: "Tight 3-minute road crossing at Juna Vadaj.",
+    transfers: [
+      {
+        stopName: "Juna Vadaj Junction",
+        fromBus: "BRTS-15",
+        toBus: "AMTS-30",
+        arrivalTime: "03:13 PM",
+        departureTime: "03:16 PM",
+        availableMins: 3,
+        requiredMins: 9,
+        platformNote: "Cross 3-way circle signal from BRTS exit to AMTS bay."
+      }
+    ]
+  },
+
+  /* --- AHMEDABAD PAIR 6: Ahmedabad Railway Station (Kalupur) -> Maninagar BRTS --- */
+  {
+    id: "R_AMD_MAN_1",
+    origin: "Ahmedabad Railway Station (Kalupur)",
+    destination: "Maninagar BRTS",
+    routeName: "Kankaria East BRTS Direct",
+    routeCode: "JANMARG-KM1",
+    modeCategory: "AC Express",
+    buses: ["BRTS-7U"],
+    startStop: "Kalupur Railway BRTS Bay 3",
+    endStop: "Maninagar BRTS Terminus (Kankaria Gate)",
+    intermediateStops: ["Sarangpur Darwaja", "Karnamukteshwar", "Kankaria Lakefront", "Rambaug"],
+    departureTime: "04:00 PM",
+    arrivalTime: "04:22 PM",
+    totalTimeMins: 22,
+    waitingTimeMins: 0,
+    walkingTimeMins: 2,
+    fareInr: 15,
+    landmarkTip: "Fastest direct dedicated-lane BRTS bus passing historic Sarangpur Gate and Kankaria Lakefront.",
+    transfers: []
+  },
+  {
+    id: "R_AMD_MAN_2",
+    origin: "Ahmedabad Railway Station (Kalupur)",
+    destination: "Maninagar BRTS",
+    routeName: "Geeta Mandir Feeder Link",
+    routeCode: "AMTS-KM2",
+    modeCategory: "Express Bus",
+    buses: ["AMTS-17", "BRTS-2D"],
+    startStop: "Kalupur Terminus Bay 1",
+    endStop: "Maninagar BRTS Terminus",
+    intermediateStops: ["Kalupur Fruit Market", "Geeta Mandir Central Stand (Transfer)", "Kankaria"],
+    departureTime: "04:05 PM",
+    arrivalTime: "04:33 PM",
+    totalTimeMins: 28,
+    waitingTimeMins: 9,
+    walkingTimeMins: 3,
+    fareInr: 20,
+    landmarkTip: "Transfer inside Geeta Mandir Hub beside ST Bus Port; clear platform signs toward Maninagar.",
+    transfers: [
+      {
+        stopName: "Geeta Mandir Bus Port",
+        fromBus: "AMTS-17",
+        toBus: "BRTS-2D",
+        arrivalTime: "04:15 PM",
+        departureTime: "04:24 PM",
+        availableMins: 9,
+        requiredMins: 7,
+        platformNote: "Walk 50m along covered skywalk from AMTS bay to Geeta Mandir BRTS."
+      }
+    ]
+  },
+  {
+    id: "R_AMD_MAN_3",
+    origin: "Ahmedabad Railway Station (Kalupur)",
+    destination: "Maninagar BRTS",
+    routeName: "Raipur Gate Risky Hop",
+    routeCode: "AMTS-KM3",
+    modeCategory: "Express Bus",
+    buses: ["AMTS-29", "AMTS-89"],
+    startStop: "Kalupur Terminus Bay 7",
+    endStop: "Maninagar Railway Crossing",
+    intermediateStops: ["Panchkuva", "Raipur Darwaja (Transfer)"],
+    departureTime: "04:10 PM",
+    arrivalTime: "04:31 PM",
+    totalTimeMins: 21,
+    waitingTimeMins: 3,
+    walkingTimeMins: 5,
+    fareInr: 15,
+    landmarkTip: "Crowded old-city gate crossing at Raipur Darwaja makes this 3-minute change risky.",
+    transfers: [
+      {
+        stopName: "Raipur Darwaja Heritage Gate",
+        fromBus: "AMTS-29",
+        toBus: "AMTS-89",
+        arrivalTime: "04:18 PM",
+        departureTime: "04:21 PM",
+        availableMins: 3,
+        requiredMins: 9,
+        platformNote: "Must navigate busy old-city roundabout around Raipur Gate archway."
+      }
+    ]
+  },
+
+  /* --- EXISTING PAN-INDIA & CITY ROUTES (Preserved) --- */
+  {
+    id: "R_DEL_MUM_1",
+    origin: "Delhi (Kashmere Gate ISBT)",
+    destination: "Mumbai (Dadar TT)",
+    routeName: "Western Express Link",
+    routeCode: "COR-DM-01",
+    modeCategory: "AC Express",
+    buses: ["DL-AC-101", "MH-VOL-404"],
+    startStop: "Delhi (Kashmere Gate ISBT) — Bay 4",
+    endStop: "Mumbai (Dadar TT) — Main Plaza",
+    intermediateStops: ["Gurugram IFFCO Chowk", "Jaipur Sindhi Camp (Transfer)", "Vadodara Central"],
+    departureTime: "06:00 AM",
+    arrivalTime: "02:45 AM (+1d)",
+    totalTimeMins: 1245,
+    waitingTimeMins: 20,
+    walkingTimeMins: 4,
+    fareInr: 1850,
+    landmarkTip: "Transfer inside Jaipur Sindhi Camp Terminal near Metro Exit B.",
+    transfers: [
+      {
+        stopName: "Jaipur Sindhi Camp Terminal",
+        fromBus: "DL-AC-101",
+        toBus: "MH-VOL-404",
+        arrivalTime: "11:10 AM",
+        departureTime: "11:30 AM",
+        availableMins: 20,
+        requiredMins: 12,
+        platformNote: "Walk 120m from Bay 2 to Express Bay 9."
+      }
+    ]
+  },
+  {
+    id: "R_DEL_MUM_2",
+    origin: "Delhi (Kashmere Gate ISBT)",
+    destination: "Mumbai (Dadar TT)",
+    routeName: "NH-48 Rapid Shuttle",
+    routeCode: "COR-DM-02",
+    modeCategory: "Express Bus",
+    buses: ["DL-EXP-202", "RJ-SUP-88"],
+    startStop: "Delhi (Kashmere Gate ISBT) — Bay 11",
+    endStop: "Mumbai (Dadar TT) — East Side",
+    intermediateStops: ["Dhaula Kuan", "Udaipur Bus Hub (Transfer)", "Surat Bypass"],
+    departureTime: "06:30 AM",
+    arrivalTime: "02:30 AM (+1d)",
+    totalTimeMins: 1200,
+    waitingTimeMins: 5,
+    walkingTimeMins: 6,
+    fareInr: 1620,
+    landmarkTip: "Cross footbridge at Udaipur Bus Hub between Platform A and Platform D.",
+    transfers: [
+      {
+        stopName: "Udaipur Intercity Bus Hub",
+        fromBus: "DL-EXP-202",
+        toBus: "RJ-SUP-88",
+        arrivalTime: "05:15 PM",
+        departureTime: "05:20 PM",
+        availableMins: 5,
+        requiredMins: 10,
+        platformNote: "Cross footbridge from Platform A to Platform D."
+      }
+    ]
+  },
+  {
+    id: "R_DEL_MUM_3",
+    origin: "Delhi (Kashmere Gate ISBT)",
+    destination: "Mumbai (Dadar TT)",
+    routeName: "Golden Corridor Direct",
+    routeCode: "COR-DM-03",
+    modeCategory: "Direct Coach",
+    buses: ["IN-DIR-900"],
+    startStop: "Delhi (Kashmere Gate ISBT) — Bay 1",
+    endStop: "Mumbai (Dadar TT) — Main Plaza",
+    intermediateStops: ["Jaipur Bypass", "Ajmer", "Ahmedabad CTM", "Surat"],
+    departureTime: "07:00 AM",
+    arrivalTime: "06:15 AM (+1d)",
+    totalTimeMins: 1395,
+    waitingTimeMins: 0,
+    walkingTimeMins: 2,
+    fareInr: 2150,
+    landmarkTip: "Direct overnight sleeper coach passing Ahmedabad CTM Highway Bypass.",
+    transfers: []
+  },
+  {
+    id: "R_DEL_AIR_1",
+    origin: "Delhi (Connaught Place)",
+    destination: "Delhi Airport (IGI Terminal 3)",
+    routeName: "Dhaula Kuan Express Hop",
+    routeCode: "DTC-AP-12",
+    modeCategory: "AC Express",
+    buses: ["DTC-729", "IGI-EXP-1"],
+    startStop: "Connaught Place (Shivaji Stadium)",
+    endStop: "IGI Terminal 3 (Arrivals Bay 2)",
+    intermediateStops: ["Talkatora Stadium", "Dhaula Kuan (Transfer)", "Aerocity Gate"],
+    departureTime: "09:15 AM",
+    arrivalTime: "10:03 AM",
+    totalTimeMins: 48,
+    waitingTimeMins: 12,
+    walkingTimeMins: 3,
+    fareInr: 80,
+    landmarkTip: "Board beside Shivaji Stadium Metro Gate; change along shaded Ring Road bay at Dhaula Kuan.",
+    transfers: [
+      {
+        stopName: "Dhaula Kuan Ring Road Hub",
+        fromBus: "DTC-729",
+        toBus: "IGI-EXP-1",
+        arrivalTime: "09:33 AM",
+        departureTime: "09:45 AM",
+        availableMins: 12,
+        requiredMins: 8,
+        platformNote: "Flat walkway along shaded bus bay."
+      }
+    ]
+  },
+  {
+    id: "R_DEL_AIR_2",
+    origin: "Delhi (Connaught Place)",
+    destination: "Delhi Airport (IGI Terminal 3)",
+    routeName: "Direct Airport City Line",
+    routeCode: "DTC-AP-04",
+    modeCategory: "Direct Coach",
+    buses: ["DTC-AIR-01"],
+    startStop: "Connaught Place (Outer Circle)",
+    endStop: "IGI Terminal 3 (Shuttle Stand)",
+    intermediateStops: ["Patel Chowk", "Chanakyapuri", "Moti Bagh", "Mahipalpur"],
+    departureTime: "09:10 AM",
+    arrivalTime: "10:25 AM",
+    totalTimeMins: 75,
+    waitingTimeMins: 0,
+    walkingTimeMins: 4,
+    fareInr: 100,
+    landmarkTip: "Direct bus past Chanakyapuri Diplomatic Enclave straight to T3.",
+    transfers: []
+  },
+  {
+    id: "R_DEL_AIR_3",
+    origin: "Delhi (Connaught Place)",
+    destination: "Delhi Airport (IGI Terminal 3)",
+    routeName: "Sardar Patel Rapid Link",
+    routeCode: "DTC-AP-19",
+    modeCategory: "Express Bus",
+    buses: ["DTC-405", "IGI-FAST-7"],
+    startStop: "Connaught Place (Barakhamba)",
+    endStop: "IGI Terminal 3 (Bay 4)",
+    intermediateStops: ["Teen Murti", "Dhaula Kuan (Transfer)"],
+    departureTime: "09:20 AM",
+    arrivalTime: "10:02 AM",
+    totalTimeMins: 42,
+    waitingTimeMins: 4,
+    walkingTimeMins: 5,
+    fareInr: 75,
+    landmarkTip: "Tight underpass crossing at Dhaula Kuan Loop A to Loop C.",
+    transfers: [
+      {
+        stopName: "Dhaula Kuan Ring Road Hub",
+        fromBus: "DTC-405",
+        toBus: "IGI-FAST-7",
+        arrivalTime: "09:38 AM",
+        departureTime: "09:42 AM",
+        availableMins: 4,
+        requiredMins: 10,
+        platformNote: "Requires crossing underpass between Loop A and Loop C."
+      }
+    ]
+  },
+  {
+    id: "R_MUM_BLR_1",
+    origin: "Mumbai (CSMT Terminal)",
+    destination: "Bengaluru (Kempegowda Majestic)",
+    routeName: "Pune Expressway Airavat",
+    routeCode: "COR-MB-01",
+    modeCategory: "AC Express",
+    buses: ["MSRTC-SHIV-1", "KSRTC-AIR-9"],
+    startStop: "Mumbai (CSMT Terminal) — Bay 3",
+    endStop: "Bengaluru (Kempegowda Majestic) — Terminal 2",
+    intermediateStops: ["Vashi", "Pune Swargate (Transfer)", "Kolhapur", "Hubballi"],
+    departureTime: "04:30 PM",
+    arrivalTime: "08:45 AM (+1d)",
+    totalTimeMins: 975,
+    waitingTimeMins: 22,
+    walkingTimeMins: 4,
+    fareInr: 1580,
+    landmarkTip: "Board outside CSMT Municipal Arch; transfer at Pune Swargate main concourse.",
+    transfers: [
+      {
+        stopName: "Pune Swargate Terminal",
+        fromBus: "MSRTC-SHIV-1",
+        toBus: "KSRTC-AIR-9",
+        arrivalTime: "07:50 PM",
+        departureTime: "08:12 PM",
+        availableMins: 22,
+        requiredMins: 12,
+        platformNote: "Walk across main concourse to Karnataka Express bays."
+      }
+    ]
+  },
+  {
+    id: "R_MUM_BLR_2",
+    origin: "Mumbai (CSMT Terminal)",
+    destination: "Bengaluru (Kempegowda Majestic)",
+    routeName: "Belagavi Overnight Direct",
+    routeCode: "COR-MB-02",
+    modeCategory: "Direct Coach",
+    buses: ["KSRTC-AMB-44"],
+    startStop: "Mumbai (CSMT Terminal) — Bay 1",
+    endStop: "Bengaluru (Kempegowda Majestic) — Terminal 1",
+    intermediateStops: ["Panvel", "Satara", "Belagavi", "Davangere", "Tumakuru"],
+    departureTime: "04:00 PM",
+    arrivalTime: "10:15 AM (+1d)",
+    totalTimeMins: 1095,
+    waitingTimeMins: 0,
+    walkingTimeMins: 2,
+    fareInr: 1750,
+    landmarkTip: "Direct overnight sleeper service from CSMT Bay 1.",
+    transfers: []
+  },
+  {
+    id: "R_MUM_BLR_3",
+    origin: "Mumbai (CSMT Terminal)",
+    destination: "Bengaluru (Kempegowda Majestic)",
+    routeName: "Kolhapur Fast Hop",
+    routeCode: "COR-MB-03",
+    modeCategory: "Express Bus",
+    buses: ["MH-EXP-77", "KA-SUP-18"],
+    startStop: "Mumbai (CSMT Terminal) — Bay 6",
+    endStop: "Bengaluru (Kempegowda Majestic) — Terminal 2",
+    intermediateStops: ["Panvel", "Kolhapur CBS (Transfer)", "Hubballi"],
+    departureTime: "05:00 PM",
+    arrivalTime: "08:50 AM (+1d)",
+    totalTimeMins: 950,
+    waitingTimeMins: 6,
+    walkingTimeMins: 7,
+    fareInr: 1390,
+    landmarkTip: "Interstate bays at Kolhapur CBS are 180m apart across the yard.",
+    transfers: [
+      {
+        stopName: "Kolhapur Central Bus Stand",
+        fromBus: "MH-EXP-77",
+        toBus: "KA-SUP-18",
+        arrivalTime: "11:40 PM",
+        departureTime: "11:46 PM",
+        availableMins: 6,
+        requiredMins: 12,
+        platformNote: "Interstate bays are 180m apart across yard."
+      }
+    ]
+  },
+  {
+    id: "R_DEL_JAI_1",
+    origin: "Delhi (Kashmere Gate ISBT)",
+    destination: "Jaipur (Sindhi Camp)",
+    routeName: "NH-48 Goldline Volvo",
+    routeCode: "RSRTC-DJ-1",
+    modeCategory: "AC Express",
+    buses: ["RSRTC-V12", "JCTSL-AC2"],
+    startStop: "Kashmere Gate ISBT — Bay 3",
+    endStop: "Jaipur Sindhi Camp — Bay 1",
+    intermediateStops: ["Gurugram IFFCO Chowk (Transfer)", "Behror", "Shahpura"],
+    departureTime: "07:00 AM",
+    arrivalTime: "12:10 PM",
+    totalTimeMins: 310,
+    waitingTimeMins: 15,
+    walkingTimeMins: 3,
+    fareInr: 680,
+    landmarkTip: "Change along same Gurugram IFFCO Chowk service lane stop.",
+    transfers: [
+      {
+        stopName: "Gurugram IFFCO Chowk",
+        fromBus: "RSRTC-V12",
+        toBus: "JCTSL-AC2",
+        arrivalTime: "08:05 AM",
+        departureTime: "08:20 AM",
+        availableMins: 15,
+        requiredMins: 9,
+        platformNote: "Same service lane boarding stop."
+      }
+    ]
+  },
+  {
+    id: "R_DEL_JAI_2",
+    origin: "Delhi (Kashmere Gate ISBT)",
+    destination: "Jaipur (Sindhi Camp)",
+    routeName: "Dhaula Kuan Direct Coach",
+    routeCode: "RSRTC-DJ-2",
+    modeCategory: "Direct Coach",
+    buses: ["RSRTC-DIR-4"],
+    startStop: "Kashmere Gate ISBT — Bay 1",
+    endStop: "Jaipur Sindhi Camp — Main Terminal",
+    intermediateStops: ["Dhaula Kuan", "Manesar", "Neemrana", "Kotputli"],
+    departureTime: "07:15 AM",
+    arrivalTime: "01:10 PM",
+    totalTimeMins: 355,
+    waitingTimeMins: 0,
+    walkingTimeMins: 2,
+    fareInr: 720,
+    landmarkTip: "Direct express highway coach to Jaipur Sindhi Camp Metro exit.",
+    transfers: []
+  },
+  {
+    id: "R_DEL_JAI_3",
+    origin: "Delhi (Kashmere Gate ISBT)",
+    destination: "Jaipur (Sindhi Camp)",
+    routeName: "Neemrana Quick Change",
+    routeCode: "RSRTC-DJ-3",
+    modeCategory: "Express Bus",
+    buses: ["DTC-EXP-19", "RSRTC-FAST-7"],
+    startStop: "Kashmere Gate ISBT — Bay 9",
+    endStop: "Jaipur Sindhi Camp — Bay 6",
+    intermediateStops: ["Dhaula Kuan", "Neemrana Highway Hub (Transfer)"],
+    departureTime: "07:30 AM",
+    arrivalTime: "12:25 PM",
+    totalTimeMins: 295,
+    waitingTimeMins: 5,
+    walkingTimeMins: 5,
+    fareInr: 540,
+    landmarkTip: "Footbridge crossing over highway at Neemrana makes 5-min window risky.",
+    transfers: [
+      {
+        stopName: "Neemrana Highway Hub",
+        fromBus: "DTC-EXP-19",
+        toBus: "RSRTC-FAST-7",
+        arrivalTime: "09:45 AM",
+        departureTime: "09:50 AM",
+        availableMins: 5,
+        requiredMins: 10,
+        platformNote: "Cross service road bay via footbridge."
+      }
+    ]
+  },
+  {
+    id: "R_BLR_EC_1",
+    origin: "Bengaluru (Kempegowda Majestic)",
+    destination: "Bengaluru (Electronic City)",
+    routeName: "Silk Board AC Corridor",
+    routeCode: "BMTC-EC-01",
+    modeCategory: "AC Express",
+    buses: ["BMTC-V356C", "BMTC-KIA7A"],
+    startStop: "Majestic BMTC Platform 14",
+    endStop: "Electronic City Phase 1 Gate",
+    intermediateStops: ["Corporation Circle", "Koramangala Water Tank", "Silk Board (Transfer)"],
+    departureTime: "08:30 AM",
+    arrivalTime: "09:22 AM",
+    totalTimeMins: 52,
+    waitingTimeMins: 14,
+    walkingTimeMins: 3,
+    fareInr: 65,
+    landmarkTip: "Use Silk Board skywalk ramp to Hosur Road express lane.",
+    transfers: [
+      {
+        stopName: "Silk Board Junction",
+        fromBus: "BMTC-V356C",
+        toBus: "BMTC-KIA7A",
+        arrivalTime: "08:56 AM",
+        departureTime: "09:10 AM",
+        availableMins: 14,
+        requiredMins: 10,
+        platformNote: "Use skywalk ramp to Hosur Road express lane."
+      }
+    ]
+  },
+  {
+    id: "R_BLR_EC_2",
+    origin: "Bengaluru (Kempegowda Majestic)",
+    destination: "Bengaluru (Electronic City)",
+    routeName: "Hosur Road Direct Bus",
+    routeCode: "BMTC-EC-02",
+    modeCategory: "Direct Coach",
+    buses: ["BMTC-356-C"],
+    startStop: "Majestic BMTC Platform 19",
+    endStop: "Electronic City Phase 1",
+    intermediateStops: ["Richmond Circle", "Madiwala", "Bommanahalli", "Hosa Road"],
+    departureTime: "08:30 AM",
+    arrivalTime: "09:50 AM",
+    totalTimeMins: 80,
+    waitingTimeMins: 0,
+    walkingTimeMins: 4,
+    fareInr: 40,
+    landmarkTip: "Direct bus along Hosur Road past Madiwala Market.",
+    transfers: []
+  },
+  {
+    id: "R_BLR_EC_3",
+    origin: "Bengaluru (Kempegowda Majestic)",
+    destination: "Bengaluru (Electronic City)",
+    routeName: "Outer Ring Tight Transfer",
+    routeCode: "BMTC-EC-03",
+    modeCategory: "Express Bus",
+    buses: ["BMTC-342F", "BMTC-500D"],
+    startStop: "Majestic BMTC Platform 8",
+    endStop: "Electronic City Phase 1",
+    intermediateStops: ["Shantinagar", "Silk Board (Transfer)"],
+    departureTime: "08:35 AM",
+    arrivalTime: "09:20 AM",
+    totalTimeMins: 45,
+    waitingTimeMins: 4,
+    walkingTimeMins: 6,
+    fareInr: 50,
+    landmarkTip: "Long pedestrian bridge crossing at Silk Board makes 4-min wait risky.",
+    transfers: [
+      {
+        stopName: "Silk Board Junction",
+        fromBus: "BMTC-342F",
+        toBus: "BMTC-500D",
+        arrivalTime: "08:58 AM",
+        departureTime: "09:02 AM",
+        availableMins: 4,
+        requiredMins: 11,
+        platformNote: "Long pedestrian bridge crossing at Silk Board."
+      }
+    ]
+  }
+];
