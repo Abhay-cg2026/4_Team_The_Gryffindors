@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — Humsafar – Har Safar Aasaan</title>
+  <link rel="stylesheet" href="shared/shared.css">
+  <link rel="stylesheet" href="auth.css">
+  <script src="shared/data.js" defer></script>
+  <script src="shared/shared.js" defer></script>
+</head>
+<body data-base="." data-page="auth" data-header-mode="none">
+  <main class="main-content container">
+    <div class="auth-top-strip">
+      <a href="index.html" class="brand-link">
+        <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="6" cy="18" r="2.5"></circle>
+          <circle cx="18" cy="6" r="2.5"></circle>
+          <path d="M8.5 18H13a4 4 0 0 0 4-4v-1"></path>
+          <path d="M6 15.5V10a4 4 0 0 1 4-4h5.5"></path>
+        </svg>
+        <span>Humsafar</span>
+      </a>
+      <div class="auth-top-actions">
+        <a href="index.html" class="btn btn-ghost btn-sm">Back to Home</a>
+        <button type="button" id="theme-toggle-btn" class="theme-toggle-btn"></button>
+      </div>
+    </div>
+    <div class="auth-shell">
+      <section class="auth-intro-panel">
+        <p class="page-kicker">Humsafar – Har Safar Aasaan</p>
+        <h1 class="auth-hero-title">Access Route Planning, Comparison &amp; Saved Trips</h1>
+        <p class="auth-hero-copy">
+          Explore the Ahmedabad &amp; India route planner, transfer risk warnings, visual timeline, and "I'm Lost" recovery mode directly from the Humsafar homepage.
+        </p>
+
+        <div class="auth-highlights">
+          <div class="auth-highlight-row">
+            <span class="status-label status-recommended">Planner</span>
+            <span>Multi-route scoring &amp; comparison across BRTS &amp; city buses</span>
+          </div>
+          <div class="auth-highlight-row">
+            <span class="status-label status-safe">Safety</span>
+            <span>Green, Amber &amp; Red transfer warnings before you board</span>
+          </div>
+          <div class="auth-highlight-row">
+            <span class="status-label status-tight">Saved</span>
+            <span>Keep bookmarked routes safely in your browser</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card auth-box">
+        <div class="auth-mode-tabs" role="navigation" aria-label="Login and Sign Up Pages">
+          <a href="auth.html" class="auth-mode-tab is-active">Login</a>
+          <a href="auth/signup.html" class="auth-mode-tab">Sign Up</a>
+        </div>
+
+        <div class="auth-panel">
+          <h2 class="auth-panel-title">Login to Humsafar</h2>
+          <p class="auth-panel-sub">Enter your details below and continue straight to your Humsafar Home page.</p>
+
+          <form class="auth-form">
+            <div class="field-group">
+              <label class="field-label" for="auth-login-email">Email Address</label>
+              <input
+                type="email"
+                id="auth-login-email"
+                class="field-input auth-input"
+                placeholder="visitor@humsafar.in"
+                autocomplete="email"
+              >
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="auth-login-password">Password</label>
+              <input
+                type="password"
+                id="auth-login-password"
+                class="field-input auth-input"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+              >
+            </div>
+
+            <a href="home.html" class="btn btn-primary auth-submit-btn">Login</a>
+          </form>
+
+          <div class="auth-switch-footer">
+            <span>New to Humsafar?</span>
+            <a href="auth/signup.html" class="link-btn">Go to Sign Up</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="shared-footer"></div>
+</body>
+</html>

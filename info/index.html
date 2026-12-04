@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transport Guide, Scoring &amp; FAQ — Humsafar</title>
+  <link rel="stylesheet" href="../shared/shared.css">
+  <link rel="stylesheet" href="info.css">
+  <script src="../shared/data.js" defer></script>
+  <script src="../shared/shared.js" defer></script>
+  <script src="info.js" defer></script>
+</head>
+<body data-base=".." data-page="info">
+  <div id="shared-header"></div>
+
+  <main class="main-content container">
+    <header class="page-header">
+      <p class="page-kicker">Transport Guide, Formula &amp; Support</p>
+      <h1 class="page-title">How Bus Classes, Scoring &amp; Warnings Work</h1>
+      <p class="page-subtitle">Click any "Describe" button or FAQ item below to read concise explanations.</p>
+    </header>
+
+    <!-- Bus Classes with Click-to-Describe -->
+    <section>
+      <h2 class="section-heading" style="margin-bottom: var(--space-5);">Bus Service Categories</h2>
+      <div class="grid-3" id="bus-classes-grid"></div>
+    </section>
+
+    <!-- Scoring Formula & Rules -->
+    <section class="card info-notice-card">
+      <h2 class="section-heading">Multi-Factor Scoring &amp; Transfer Safety Rules</h2>
+      <div class="formula-box">
+        Score = Total Minutes + (Bus Changes × 12) + (Waiting × 0.5) + (Walking × 1.2) + Risk Penalty
+      </div>
+      <div id="formula-describe-mount" style="margin-top: var(--space-4);"></div>
+    </section>
+
+    <!-- Interactive FAQ Accordion -->
+    <section class="info-notice-card">
+      <h2 class="section-heading" style="margin-bottom: var(--space-5);">Frequently Asked Questions</h2>
+      <div id="faq-accordion" class="faq-list"></div>
+    </section>
+  </main>
+
+  <div id="shared-footer"></div>
+</body>
+</html>

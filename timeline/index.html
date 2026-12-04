@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Journey Timeline, Landmarks &amp; Recovery Guide — Humsafar</title>
+  <link rel="stylesheet" href="../shared/shared.css">
+  <link rel="stylesheet" href="timeline.css">
+  <script src="../shared/data.js" defer></script>
+  <script src="../shared/shared.js" defer></script>
+  <script src="timeline.js" defer></script>
+</head>
+<body data-base=".." data-page="timeline">
+  <div id="shared-header"></div>
+
+  <main class="main-content container">
+    <header class="page-header">
+      <p class="page-kicker">Visual Journey Timeline, Landmark Instructions &amp; Recovery Mode</p>
+      <h1 class="page-title">Step-by-Step Journey Guide &amp; Route Map</h1>
+      <p class="page-subtitle">Follow every boarding bay, landmark cue, transfer gap, and arrival stop clearly. Use "I'm Lost" recovery mode anytime if you lose your bearings.</p>
+    </header>
+
+    <section class="context-bar">
+      <div>
+        <div class="meta-line">Selected Route</div>
+        <strong id="timeline-route-heading">Loading...</strong>
+      </div>
+      <div class="timeline-controls">
+        <select id="timeline-route-select" class="field-select" aria-label="Choose route to visualize"></select>
+        <button type="button" id="timeline-save-btn" class="btn btn-secondary btn-sm">Save Journey</button>
+        <button type="button" id="lost-mode-toggle" class="btn btn-accent btn-sm" aria-expanded="false">I'm Lost — Recovery Mode</button>
+      </div>
+    </section>
+
+    <!-- Interactive "I'm Lost" Recovery Mode Card -->
+    <section id="lost-recovery-card" class="card lost-recovery-card" hidden>
+      <div class="lost-card-head">
+        <div>
+          <h2 class="section-heading">I'm Lost — Instant Corridor Recovery Guide</h2>
+          <p class="section-lead" style="margin:0;">Select the stop sign or nearby landmark you currently see, and Humsafar will tell you where you are and which bus gets you back on track.</p>
+        </div>
+        <button type="button" id="lost-mode-close" class="btn btn-ghost btn-sm">Close Guide</button>
+      </div>
+
+      <div class="lost-controls-row">
+        <div class="field-group" style="flex:1;min-width:240px;">
+          <label class="field-label" for="lost-stop-select">Which stop or landmark do you see right now?</label>
+          <select id="lost-stop-select" class="field-select"></select>
+        </div>
+        <button type="button" id="lost-find-btn" class="btn btn-primary">Show Recovery Plan</button>
+      </div>
+
+      <div id="lost-recovery-output" class="lost-output-box"></div>
+    </section>
+
+    <!-- Route Readiness & Landmark Summary Card -->
+    <section id="timeline-overview-card" class="card timeline-overview-card"></section>
+
+    <!-- Schematic Transit Map -->
+    <section class="card schematic-map-card">
+      <div class="map-header">
+        <div>
+          <h2 class="section-heading">Schematic Transit Diagram</h2>
+          <p class="section-lead" style="margin:0;">Demonstration route schematic showing boarding hub, intermediate stops, transfer interchange, and destination.</p>
+        </div>
+        <div class="map-legend">
+          <span class="legend-item"><span class="legend-swatch swatch-bus1"></span>Leg 1 Bus</span>
+          <span class="legend-item"><span class="legend-swatch swatch-transfer"></span>Transfer Hub</span>
+          <span class="legend-item"><span class="legend-swatch swatch-bus2"></span>Connecting Bus</span>
+        </div>
+      </div>
+      <div id="schematic-map-canvas" class="schematic-canvas" aria-label="Schematic bus route diagram"></div>
+    </section>
+
+    <!-- Vertical Step-by-Step Journey Timeline -->
+    <section class="card timeline-card">
+      <h2 class="section-heading">Visual Journey Timeline</h2>
+      <p class="section-lead">Follow these sequential stages and landmark cues from start to finish.</p>
+      <ol id="vertical-timeline" class="timeline-list"></ol>
+    </section>
+  </main>
+
+  <div id="shared-footer"></div>
+</body>
+</html>

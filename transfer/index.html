@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Bus Transfer Analysis &amp; Warnings — Humsafar</title>
+  <link rel="stylesheet" href="../shared/shared.css">
+  <link rel="stylesheet" href="transfer.css">
+  <script src="../shared/data.js" defer></script>
+  <script src="../shared/shared.js" defer></script>
+  <script src="transfer.js" defer></script>
+</head>
+<body data-base=".." data-page="transfer">
+  <div id="shared-header"></div>
+
+  <main class="main-content container">
+    <header class="page-header">
+      <p class="page-kicker">Smart Bus Transfer Warning &amp; Buffer Check</p>
+      <h1 class="page-title">Transfer Window Analysis &amp; Risk Detector</h1>
+      <p class="page-subtitle">Check every connecting bus change against minimum transfer times so you do not get stranded at an unfamiliar terminal.</p>
+    </header>
+
+    <section class="context-bar">
+      <div>
+        <div class="meta-line">Analyzing Corridor</div>
+        <strong id="transfer-pair-label">Loading...</strong>
+      </div>
+      <div class="transfer-controls">
+        <label class="field-label" for="transfer-route-select" style="margin:0;">Inspect Route:</label>
+        <select id="transfer-route-select" class="field-select"></select>
+      </div>
+    </section>
+
+    <section id="transfer-summary-mount" class="transfer-summary-grid"></section>
+
+    <!-- Interactive Delay Simulator -->
+    <section class="card delay-sim-card">
+      <div class="delay-sim-top">
+        <div>
+          <h2 class="section-heading">What-If Arrival Buffer Test</h2>
+          <p class="section-lead" style="margin:0;">Test what happens if your first bus arrives slightly behind timetable due to city traffic.</p>
+        </div>
+        <div class="delay-btn-group" role="group" aria-label="Simulate arrival buffer reduction">
+          <button type="button" class="delay-btn is-active" data-delay="0">On Time (0m)</button>
+          <button type="button" class="delay-btn" data-delay="3">+3 min late</button>
+          <button type="button" class="delay-btn" data-delay="6">+6 min late</button>
+          <button type="button" class="delay-btn" data-delay="10">+10 min late</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Transfer Details Container -->
+    <section id="transfer-details-mount" class="transfer-stack"></section>
+
+    <!-- Safer Alternative Recommendation -->
+    <section id="safer-alternative-box" class="card safer-box" hidden></section>
+  </main>
+
+  <div id="shared-footer"></div>
+</body>
+</html>
