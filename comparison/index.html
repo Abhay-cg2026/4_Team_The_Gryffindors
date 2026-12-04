@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Route Comparison Matrix — Humsafar</title>
+  <link rel="stylesheet" href="../shared/shared.css">
+  <link rel="stylesheet" href="comparison.css">
+  <script src="../shared/data.js" defer></script>
+  <script src="../shared/shared.js" defer></script>
+  <script src="comparison.js" defer></script>
+</head>
+<body data-base=".." data-page="comparison">
+  <div id="shared-header"></div>
+
+  <main class="main-content container">
+    <header class="page-header">
+      <p class="page-kicker">Module 4 — Route Comparison</p>
+      <h1 class="page-title">Compare Routes Side-by-Side</h1>
+      <p class="page-subtitle">See how each route performs on total duration, number of bus changes, waiting gap, walking time, fare, and transfer safety.</p>
+    </header>
+
+    <section class="context-bar">
+      <div>
+        <div class="meta-line">Comparing Corridor</div>
+        <strong id="comp-pair-label">Loading...</strong>
+      </div>
+      <div class="comp-actions">
+        <a class="btn btn-secondary btn-sm" href="../routes/index.html">Back to Route Cards</a>
+        <a class="btn btn-accent btn-sm" href="../transfer/index.html">Analyze Transfers</a>
+      </div>
+    </section>
+
+    <section id="comp-content" hidden>
+      <!-- Winner Highlights -->
+      <div id="comp-winners-grid" class="grid-4"></div>
+
+      <!-- Recommendation Justification -->
+      <article class="card comp-why-card">
+        <h2 class="section-heading">Why the Recommended Route Beats Alternatives</h2>
+        <p id="comp-why-text" class="comp-why-text"></p>
+      </article>
+
+      <!-- Responsive Comparison Table -->
+      <section class="comp-table-section">
+        <h2 class="section-heading">Detailed Route Comparison Table</h2>
+        <p class="section-lead">All figures use the sample demonstration timetable and your profile transfer pace setting.</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Route &amp; Buses</th>
+                <th>Total Duration</th>
+                <th>Bus Changes</th>
+                <th>Waiting Time</th>
+                <th>Walking Time</th>
+                <th>Est. Fare</th>
+                <th>Transfer Risk</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="comp-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Visual Duration Comparison Bars -->
+      <section class="card comp-bars-card">
+        <h2 class="section-heading">Visual Duration Breakdown</h2>
+        <p class="section-lead">Relative total journey time across discovered options (shorter bar is faster).</p>
+        <div id="comp-bars-list" class="bars-stack"></div>
+      </section>
+    </section>
+
+    <section id="comp-empty" class="empty-state" hidden>
+      <h3>No routes available to compare</h3>
+      <p>Select a supported corridor first so we can build the side-by-side comparison matrix.</p>
+      <a class="btn btn-primary" href="../index.html">Choose a Corridor</a>
+    </section>
+  </main>
+
+  <div id="shared-footer"></div>
+</body>
+</html>
