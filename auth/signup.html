@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up — Humsafar</title>
+  <link rel="stylesheet" href="../shared/shared.css">
+  <link rel="stylesheet" href="auth.css">
+  <script src="../shared/data.js" defer></script>
+  <script src="../shared/shared.js" defer></script>
+</head>
+<body data-base=".." data-page="signup" data-header-mode="none">
+  <main class="main-content container">
+    <div class="auth-top-strip">
+      <a href="../index.html" class="brand-link">
+        <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="6" cy="18" r="2.5"></circle>
+          <circle cx="18" cy="6" r="2.5"></circle>
+          <path d="M8.5 18H13a4 4 0 0 0 4-4v-1"></path>
+          <path d="M6 15.5V10a4 4 0 0 1 4-4h5.5"></path>
+        </svg>
+        <span>Humsafar</span>
+      </a>
+      <div class="auth-top-actions">
+        <a href="../index.html" class="btn btn-ghost btn-sm">Back to Home</a>
+        <button type="button" id="theme-toggle-btn" class="theme-toggle-btn"></button>
+      </div>
+    </div>
+    <div class="auth-center-wrap">
+      <header class="page-header auth-page-head">
+        <p class="page-kicker">Create Account</p>
+        <h1 class="page-title">Sign Up for Humsafar</h1>
+        <p class="page-subtitle">Fill in your details and continue straight to the Humsafar home page.</p>
+      </header>
+
+      <section class="card auth-card">
+        <form class="auth-form">
+          <div class="field-group">
+            <label class="field-label" for="signup-name">Full Name</label>
+            <input type="text" id="signup-name" class="field-input" placeholder="e.g., Priya Patel" autocomplete="name">
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="signup-email">Email Address</label>
+            <input type="email" id="signup-email" class="field-input" placeholder="priya@example.com" autocomplete="email">
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="signup-city">Home City</label>
+            <select id="signup-city" class="field-select">
+              <option value="Ahmedabad">Ahmedabad</option>
+              <option value="Delhi">Delhi</option>
+              <option value="Mumbai">Mumbai</option>
+              <option value="Bengaluru">Bengaluru</option>
+              <option value="Jaipur">Jaipur</option>
+              <option value="Pune">Pune</option>
+            </select>
+          </div>
+
+          <div class="grid-2">
+            <div class="field-group">
+              <label class="field-label" for="signup-pass">Password</label>
+              <input type="password" id="signup-pass" class="field-input" placeholder="Create password">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="signup-confirm">Confirm Password</label>
+              <input type="password" id="signup-confirm" class="field-input" placeholder="Confirm password">
+            </div>
+          </div>
+
+          <div class="auth-actions">
+            <a href="../home.html" class="btn btn-primary">Sign Up</a>
+          </div>
+        </form>
+
+        <div class="auth-switch-row">
+          <span>Already have an account?</span>
+          <a class="auth-switch-link" href="../auth.html">Go to Login</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="shared-footer"></div>
+</body>
+</html>
