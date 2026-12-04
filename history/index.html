@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saved Journeys, History &amp; Reports — Humsafar</title>
+  <link rel="stylesheet" href="../shared/shared.css">
+  <link rel="stylesheet" href="history.css">
+  <script src="../shared/data.js" defer></script>
+  <script src="../shared/shared.js" defer></script>
+  <script src="history.js" defer></script>
+</head>
+<body data-base=".." data-page="history">
+  <div id="shared-header"></div>
+
+  <main class="main-content container">
+    <header class="page-header">
+      <p class="page-kicker">Saved Trips, Search History &amp; Corridor Analytics</p>
+      <h1 class="page-title">Saved Journeys &amp; Transit Reports</h1>
+      <p class="page-subtitle">Manage bookmarked routes, re-run recent searches, or inspect transfer safety analytics across Ahmedabad and Indian corridors.</p>
+    </header>
+
+    <!-- View Switcher Tabs -->
+    <div class="history-tabs" role="tablist" aria-label="History and Reports sections">
+      <button type="button" class="hist-tab is-active" data-tab="saved">Saved &amp; History</button>
+      <button type="button" class="hist-tab" data-tab="reports">Corridor Analytics Report</button>
+    </div>
+
+    <!-- Tab 1: Saved Journeys & Recent Searches -->
+    <section id="tab-saved-panel">
+      <div class="alert-banner alert-info" style="margin-bottom: var(--space-5);">
+        Saved journeys and search history remain stored in this browser across visits.
+      </div>
+
+      <div id="saved-stats-strip" class="saved-stats-grid"></div>
+
+      <div class="history-layout">
+        <section class="card">
+          <div class="section-head-row">
+            <div>
+              <h2 class="section-heading">Saved Journeys</h2>
+            </div>
+            <a class="btn btn-primary btn-sm" href="../routes/index.html">Discover Routes</a>
+          </div>
+          <div id="saved-journeys-list" class="history-stack"></div>
+        </section>
+
+        <section class="card">
+          <div class="section-head-row">
+            <div>
+              <h2 class="section-heading">Recent Searches</h2>
+            </div>
+            <button type="button" id="clear-history-btn" class="btn btn-danger btn-sm">Clear History</button>
+          </div>
+          <div id="search-history-list" class="history-stack"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- Tab 2: Detailed Transit Reports -->
+    <section id="tab-reports-panel" hidden>
+      <div class="context-bar">
+        <div class="report-filter-wrap">
+          <label class="field-label" for="report-city-filter" style="margin:0;">Filter Origin City:</label>
+          <select id="report-city-filter" class="field-select">
+            <option value="all">All Cities</option>
+            <option value="Ahmedabad">Ahmedabad Corridors</option>
+            <option value="Delhi">Delhi Corridors</option>
+            <option value="Mumbai">Mumbai Corridors</option>
+            <option value="Bengaluru">Bengaluru Corridors</option>
+          </select>
+        </div>
+        <button type="button" id="print-report-btn" class="btn btn-secondary btn-sm">Print Summary Report</button>
+      </div>
+
+      <section class="grid-4" id="report-kpis"></section>
+
+      <section class="card report-dist-card">
+        <h2 class="section-heading">Transfer Safety Distribution</h2>
+        <div id="report-dist-bars" class="dist-bars"></div>
+      </section>
+
+      <section class="report-table-section">
+        <h2 class="section-heading" style="margin-bottom: var(--space-4);">Complete Sample Corridor Ledger</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Corridor</th>
+                <th>Route Name</th>
+                <th>Buses</th>
+                <th>Duration</th>
+                <th>Wait / Walk</th>
+                <th>Transfer Safety</th>
+                <th>Score</th>
+                <th>Open</th>
+              </tr>
+            </thead>
+            <tbody id="report-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <div id="shared-footer"></div>
+</body>
+</html>
